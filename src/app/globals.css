@@ -3,21 +3,60 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base tone under layered washes (matches tailwind `page`) */
+  --page: #f1f5f4;
+  --brand-slate: #4a5a68;
+  /* Brand tints at low alpha for large-area backgrounds */
+  --wash-blue: 61 92 120;
+  --wash-green: 95 143 120;
+  --wash-gold: 196 165 116;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/**
+ * Full-page soft color wash: large radial blooms + gentle diagonal drift.
+ * Keeps contrast low; pairs with per-section gradients below the fold.
+ */
+@layer components {
+  .bg-app-wash {
+    background-color: var(--page);
+    background-image:
+      radial-gradient(
+        ellipse 130% 90% at 0% -5%,
+        rgb(var(--wash-blue) / 0.07) 0%,
+        transparent 52%
+      ),
+      radial-gradient(
+        ellipse 110% 75% at 100% 5%,
+        rgb(var(--wash-green) / 0.08) 0%,
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse 90% 55% at 50% 100%,
+        rgb(var(--wash-gold) / 0.09) 0%,
+        transparent 50%
+      ),
+      linear-gradient(
+        168deg,
+        #eef3f2 0%,
+        #f6f4f0 38%,
+        #f0f5f3 72%,
+        #edf1f4 100%
+      );
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--brand-slate);
 }
 
 @layer utilities {
